@@ -267,8 +267,9 @@
       or developer.
     </p>
     <p>
-      Tasky has no account system, no login, and no cloud sync. The app functions entirely
-      offline and does not require an internet connection at any point.
+      Tasky has no account system, no login, and no cloud sync. The app is fully
+      offline-first — internet is only ever used for the optional Premium in-app purchase
+      or if your device's speech recognition service requires a network connection.
     </p>
 
     <h2>2. Permissions We Request</h2>
@@ -287,8 +288,10 @@
       <strong>Speech Recognition — RECOGNIZE_SPEECH</strong>
       <p>
         Required alongside microphone access to convert your spoken words into task text.
-        Speech recognition is performed on-device by Android's built-in service. No audio
-        or transcript is sent to Tasky or any third party by the app itself.
+        On most devices this is processed entirely on-device. On some Android devices,
+        however, the system's speech recognition service may use a network connection to
+        improve accuracy — this is handled by Android itself, not by Tasky, and Tasky
+        does not receive, store, or transmit any audio or transcript.
       </p>
     </div>
 
@@ -326,7 +329,7 @@
       <li>All task data is stored locally on your device using the app's private storage.</li>
       <li>Data persists across app updates but is permanently deleted when you uninstall the app.</li>
       <li>Tasky has no account system, no login, and no cloud synchronisation.</li>
-      <li>The app works fully offline and requires no internet connection.</li>
+      <li>The app works fully offline. An internet connection is only used if you choose to unlock Tasky Premium via an in-app purchase, or if your device's speech recognition service requires network access.</li>
       <li>Backup exports are saved only to the folder you explicitly select.</li>
     </ul>
 
@@ -337,9 +340,18 @@
     </p>
     <p>
       The voice input feature uses <strong>Android's on-device speech recognition</strong>,
-      a system-level service provided by Android. Please refer to
+      a system-level service provided by Android. On some devices this service may use a
+      network connection. Please refer to
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
       for details on how Android's speech recognition service operates on your device.
+    </p>
+    <p>
+      Tasky offers an optional <strong>Tasky Premium</strong> upgrade processed through
+      <strong>Google Play Billing</strong>. If you choose to purchase Premium, the
+      transaction is handled entirely by Google Play. Tasky receives only a confirmation
+      of your purchase status — no payment details, no personal information. Please refer
+      to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
+      for how Google Play handles purchase data.
     </p>
 
     <h2>5. Children's Privacy</h2>
