@@ -44,8 +44,9 @@
       letter-spacing: 0.3px;
     }
 
+    /* ── Theme toggle ── */
     .theme-btn {
-      background: #f1f5f9;
+      background: #e2e8f0;
       border: none;
       border-radius: 999px;
       padding: 0;
@@ -66,11 +67,11 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 0 6px;
-      font-size: 12px;
-      line-height: 1;
+      padding: 0 7px;
       pointer-events: none;
     }
+
+    .theme-btn .track-icons svg { display: block; }
 
     .theme-btn .knob {
       position: absolute;
@@ -85,9 +86,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      line-height: 1;
     }
+
+    .theme-btn .knob svg { display: block; }
+
+    /* knob icon swap */
+    .knob-sun  { display: block; }
+    .knob-moon { display: none; }
 
     h1 {
       font-size: 28px;
@@ -176,7 +181,7 @@
       h1 { font-size: 22px; }
     }
 
-    /* ── system dark mode (default, before JS runs) ── */
+    /* ── system dark mode (before JS runs) ── */
     @media (prefers-color-scheme: dark) {
       body:not([data-theme="light"]) { background: #0f172a; color: #cbd5e1; }
       body:not([data-theme="light"]) .container { background: #1e293b; box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 24px rgba(0,0,0,0.2); }
@@ -190,7 +195,9 @@
       body:not([data-theme="light"]) .permission-block strong { color: #f1f5f9; }
       body:not([data-theme="light"]) hr { border-top-color: #2d3f55; }
       body:not([data-theme="light"]) .theme-btn { background: #334155; }
-      body:not([data-theme="light"]) .theme-btn .knob { background: #1e293b; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+      body:not([data-theme="light"]) .theme-btn .knob { background: #1e293b; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+      body:not([data-theme="light"]) .knob-sun  { display: none; }
+      body:not([data-theme="light"]) .knob-moon { display: block; }
     }
 
     /* ── explicit dark (JS override) ── */
@@ -206,7 +213,13 @@
     body[data-theme="dark"] .permission-block strong { color: #f1f5f9; }
     body[data-theme="dark"] hr { border-top-color: #2d3f55; }
     body[data-theme="dark"] .theme-btn { background: #334155; }
-    body[data-theme="dark"] .theme-btn .knob { background: #1e293b; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+    body[data-theme="dark"] .theme-btn .knob { background: #1e293b; box-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    body[data-theme="dark"] .knob-sun  { display: none; }
+    body[data-theme="dark"] .knob-moon { display: block; }
+
+    /* explicit light (JS override) */
+    body[data-theme="light"] .knob-sun  { display: block; }
+    body[data-theme="light"] .knob-moon { display: none; }
   </style>
 </head>
 <body>
@@ -214,13 +227,33 @@
     <div class="top-bar">
       <div class="badge">Tasky for Android</div>
       <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle dark mode">
-        <span class="track-icons"><span>☀️</span><span>🌙</span></span>
-        <span class="knob" id="themeKnob"></span>
+        <span class="track-icons">
+          <!-- Sun track icon -->
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <!-- Moon track icon -->
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#818cf8" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </span>
+        <span class="knob" id="themeKnob">
+          <!-- Sun knob icon (light mode) -->
+          <svg class="knob-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="4" fill="#f59e0b"/>
+            <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <!-- Moon knob icon (dark mode) -->
+          <svg class="knob-moon" width="13" height="13" viewBox="0 0 24 24" fill="#818cf8" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </span>
       </button>
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: June 9, 2026</p>
+    <p class="meta">Last updated: June 16, 2026</p>
 
     <div class="highlight">
       Tasky does not collect, transmit, or share any personal data. Everything stays on your device.
@@ -228,44 +261,76 @@
 
     <h2>1. Information We Collect</h2>
     <p>
-      All data you create in Tasky — tasks, notes, subtasks, categories, reminders, and settings —
-      is stored <strong>locally on your device only</strong>. It never leaves your device and is
-      never sent to any server, third party, or developer.
+      All data you create in Tasky — tasks, subtasks, notes, due dates, reminders, priorities,
+      categories, recurring schedules, and settings — is stored <strong>locally on your device
+      only</strong>. It never leaves your device and is never sent to any server, third party,
+      or developer.
+    </p>
+    <p>
+      Tasky has no account system, no login, and no cloud sync. The app is fully
+      offline-first — internet is only ever used for the optional Premium in-app purchase
+      or if your device's speech recognition service requires a network connection.
     </p>
 
     <h2>2. Permissions We Request</h2>
 
     <div class="permission-block">
-      <strong>Microphone (RECORD_AUDIO)</strong>
+      <strong>Microphone — RECORD_AUDIO</strong>
       <p>
         Used exclusively for the voice input feature, which lets you add tasks by speaking.
-        Audio is processed on-device by Android's built-in speech recognition. No audio is
-        recorded, stored, or transmitted by Tasky.
+        Audio is captured only while you are actively using voice input and is processed
+        immediately by Android's speech recognition system. Tasky does not record, store,
+        or transmit any audio.
       </p>
     </div>
 
     <div class="permission-block">
-      <strong>Notifications (POST_NOTIFICATIONS)</strong>
+      <strong>Speech Recognition — RECOGNIZE_SPEECH</strong>
       <p>
-        Used to deliver task reminders you set yourself. Notifications are scheduled and
-        displayed entirely on-device. No notification content is sent to any external service.
+        Required alongside microphone access to convert your spoken words into task text.
+        On most devices this is processed entirely on-device. On some Android devices,
+        however, the system's speech recognition service may use a network connection to
+        improve accuracy — this is handled by Android itself, not by Tasky, and Tasky
+        does not receive, store, or transmit any audio or transcript.
       </p>
     </div>
 
     <div class="permission-block">
-      <strong>Storage / File Access</strong>
+      <strong>Notifications — POST_NOTIFICATIONS</strong>
       <p>
-        Used only when you explicitly trigger the Export feature to save a backup file to a
-        folder you choose on your device. Tasky does not access any other files on your device.
+        Used to deliver task reminders you schedule yourself. Notifications are generated
+        and displayed entirely on-device. No notification content or metadata is sent to
+        any external service.
+      </p>
+    </div>
+
+    <div class="permission-block">
+      <strong>Exact Alarms — USE_EXACT_ALARM</strong>
+      <p>
+        Required on Android 12 and later to schedule reminders at the precise time you
+        set. Without this permission, reminder notifications may be delayed by the system.
+        This permission is used solely for on-device alarm scheduling and involves no
+        data collection or transmission.
+      </p>
+    </div>
+
+    <div class="permission-block">
+      <strong>File Access — Storage / SAF</strong>
+      <p>
+        Used only when you explicitly trigger the Export feature to save a backup of your
+        tasks to a location you choose. Tasky uses Android's system file picker (Storage
+        Access Framework) and does not access, read, or scan any other files or folders
+        on your device.
       </p>
     </div>
 
     <h2>3. Data Storage</h2>
     <ul>
-      <li>All task data is stored locally on your device.</li>
-      <li>Data persists across app updates but is deleted when you uninstall the app.</li>
-      <li>Tasky has no account system, no login, and no cloud sync.</li>
-      <li>The app works fully offline and requires no internet connection.</li>
+      <li>All task data is stored locally on your device using the app's private storage.</li>
+      <li>Data persists across app updates but is permanently deleted when you uninstall the app.</li>
+      <li>Tasky has no account system, no login, and no cloud synchronisation.</li>
+      <li>The app works fully offline. An internet connection is only used if you choose to unlock Tasky Premium via an in-app purchase, or if your device's speech recognition service requires network access.</li>
+      <li>Backup exports are saved only to the folder you explicitly select.</li>
     </ul>
 
     <h2>4. Third-Party Services</h2>
@@ -275,27 +340,36 @@
     </p>
     <p>
       The voice input feature uses <strong>Android's on-device speech recognition</strong>,
-      a system-level service provided by Android/Google. Please refer to
+      a system-level service provided by Android. On some devices this service may use a
+      network connection. Please refer to
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
-      for how Android speech recognition handles audio on your device.
+      for details on how Android's speech recognition service operates on your device.
+    </p>
+    <p>
+      Tasky offers an optional <strong>Tasky Premium</strong> upgrade processed through
+      <strong>Google Play Billing</strong>. If you choose to purchase Premium, the
+      transaction is handled entirely by Google Play. Tasky receives only a confirmation
+      of your purchase status — no payment details, no personal information. Please refer
+      to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
+      for how Google Play handles purchase data.
     </p>
 
     <h2>5. Children's Privacy</h2>
     <p>
       Tasky does not knowingly collect any information from anyone, including children under
-      the age of 13. Since no data is collected at all, the app is safe for all ages.
+      the age of 13. Because no data is collected at all, the app is safe for all ages.
     </p>
 
     <h2>6. Data Security</h2>
     <p>
-      Since all data stays on your device, its security is determined by your device's own
-      security settings (screen lock, encryption, etc.). We recommend keeping your device's
-      operating system up to date.
+      Since all data remains on your device, its security is governed by your device's own
+      security settings — screen lock, biometrics, and full-disk encryption. We recommend
+      keeping your device's operating system up to date.
     </p>
 
     <h2>7. Changes to This Policy</h2>
     <p>
-      If this policy changes, the updated version will be posted at this URL with a new
+      If this policy changes, the updated version will be posted at this URL with a revised
       "Last updated" date. Continued use of the app after changes constitutes acceptance
       of the updated policy.
     </p>
@@ -325,7 +399,6 @@
     }
 
     function updateBtn() {
-      // slide knob right (dark) or left (light)
       knob.style.transform = isDark() ? 'translateX(28px)' : 'translateX(0)';
     }
 
